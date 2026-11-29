@@ -54,6 +54,12 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
 .bdgs{display:flex;gap:6px;flex-wrap:wrap}.bdg{font-size:11.5px;padding:3px 9px;border-radius:12px;background:#0b1c22;color:#6e8a93;border:1px solid #234750}.bdg.on{background:#3a3210;color:#ffd166;border-color:#ffd166;font-weight:700}
 .card.lock{opacity:.45}.card.res{background:#1d5a3f;border-color:#35d49a}.card .sm2{font-size:11.5px;opacity:.7}.card u{text-decoration:none;color:#ffd166;letter-spacing:1px}
 .stars{font-size:34px;color:#ffd166;text-align:center;letter-spacing:6px}.xpb{text-align:center;color:#6fe3ff;font-weight:700;margin:6px 0}.ach{background:#2b3d12;border:1px solid #ffd166;color:#ffe9a3;border-radius:12px;padding:8px 12px;margin:6px 0;text-align:center;font-weight:700}
+#panel{top:calc(env(safe-area-inset-top) + 58px);bottom:auto;height:auto;background:none;box-shadow:none;border-radius:0;padding:0 10px;pointer-events:none;gap:4px}
+#panel #pt,#panel #chips,#panel #say{pointer-events:none}#pt{background:#0b161bcc;border-radius:12px;padding:5px 9px}#panel .pq{margin-top:2px;padding:4px 8px;font-size:12px}
+#say{max-height:70px;font-size:12px;padding:5px 9px;min-height:0}#say:empty{display:none}
+#leave{position:fixed;top:auto;bottom:calc(env(safe-area-inset-bottom) + 10px);right:12px;pointer-events:auto;z-index:8;background:#c0392b}
+#tools{display:none;position:fixed;left:0;right:0;bottom:0;max-height:48%;background:#0b161bf5;border-radius:22px 22px 0 0;padding:12px 12px calc(env(safe-area-inset-bottom) + 58px);pointer-events:auto;z-index:7;box-shadow:0 -10px 30px #0008}
+#tools.sheet{display:grid;overflow-y:auto}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="hud" class="ov">
@@ -62,7 +68,7 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
  <div id="hint">...</div></div>
  <div style="position:relative;flex:1;width:100%"><div id="joy"><div id="knob"></div></div><button id="meet" onclick="__g.meet()">قابل<br>المريض</button></div>
 </div>
-<div id="panel"><button id="leave" onclick="__g.leave()">ارجع للعنبر</button><div id="pt"></div><div id="chips"></div><div id="say" class="bub"></div><div id="tabs"></div><div id="tools"></div></div>
+<div id="panel"><button id="leave" onclick="__g.leave()">ارجع للعنبر</button><div id="pt"></div><div id="chips"></div><div id="say" class="bub"></div><div id="tools"></div></div>
 <div id="menu" class="ov full on">
  <h1>مستشفى زيزو</h1><div class="s">محاكاة تمريض ثلاثية الأبعاد: انت ممرض امتياز في وردية حقيقية</div>
  <input id="nm" placeholder="اسمك (اختياري)" maxlength="24">
