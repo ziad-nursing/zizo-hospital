@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b161b"><title>مستشفى زيزو</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html,body{height:100%;overflow:hidden;background:#0b161b;color:#eefaff;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic","Noto Kufi Arabic",Tahoma,sans-serif}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.ov{position:fixed;inset:0;display:none}.ov.on{display:flex}
+#hud{pointer-events:none;flex-direction:column;justify-content:space-between}
+#hud>*{pointer-events:auto}
+.top{display:flex;gap:6px;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 10px 8px;background:linear-gradient(#0b161bcc,#0b161b00);pointer-events:none}
+.top>*{pointer-events:auto}
+.pill{background:#0b161bd9;border:1px solid #ffffff2a;border-radius:99px;padding:6px 12px;font-weight:800;font-size:13px;color:#fff}
+.pill.r{background:#d33c3ce6}.pill.b{background:#1b9bb5e6}.sp{flex:1}
+button{font-family:inherit;cursor:pointer;border:0;color:inherit}
+.sm{background:#0b161bd9;border:1px solid #ffffff2a;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700;color:#fff}
+#hint{align-self:center;margin-top:6px;background:#0b161bd9;border-radius:14px;padding:8px 14px;font-size:13px;max-width:92%;text-align:center}
+#joy{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 28px);right:22px;width:104px;height:104px;border-radius:50%;background:#0b161b88;border:2px solid #ffffff44;touch-action:none}
+#knob{position:absolute;top:30px;left:30px;width:44px;height:44px;border-radius:50%;background:#ffffffd0}
+#meet{display:none;position:absolute;bottom:calc(env(safe-area-inset-bottom) + 34px);left:22px;width:92px;height:92px;border-radius:50%;background:#1b9bb5;border:3px solid #fff;font-weight:900;font-size:14px;align-items:center;justify-content:center;text-align:center;color:#fff;box-shadow:0 0 0 6px #1b9bb555}
+#hud.bedm #joy,#hud.bedm #meet,#hud.bedm #hint{display:none!important}
+#panel{position:fixed;left:0;right:0;bottom:0;height:56%;background:#0b161bf5;border-radius:22px 22px 0 0;display:none;flex-direction:column;padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);gap:6px;box-shadow:0 -10px 30px #0008}
+#panel.on{display:flex}
+#pt{font-size:14px}#pt small{opacity:.65;font-size:11px}.pq{background:#1d3640;border-radius:12px;padding:7px 10px;margin-top:4px;font-size:13px;line-height:1.6}
+#chips{display:flex;gap:6px;overflow-x:auto;flex:none}.chip{background:#050d10;border:1px solid #1f4a52;border-radius:12px;padding:4px 9px;min-width:64px;text-align:center;flex:none}.chip small{display:block;font-size:10px;opacity:.65}.chip b{font:800 15px monospace;direction:ltr;display:block}.chip.live{border-color:#26e0a8}
+.bub{background:#ffffff;color:#10323c;border-radius:12px;padding:7px 10px;font-size:12.5px;line-height:1.6;min-height:34px;flex:none;max-height:92px;overflow:auto}
+.bub.good{background:#d8f6e6}.bub.bad{background:#ffe0dc}.bub.warn{background:#fff0c9}.bub.doc{background:#e4efff}
+#tabs{display:flex;gap:6px;flex:none}.tb{flex:1;padding:8px;border-radius:12px;background:#1d3640;font-weight:800;font-size:13px;color:#cfe9ef}.tb.on{background:#1b9bb5;color:#fff}
+#tools{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;overflow-y:auto;flex:1;align-content:start}
+.t{background:#1f3a43;border-radius:12px;padding:8px 4px;font-size:12px;font-weight:700;color:#e8f6fa;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.3}
+.t:active{background:#1b9bb5}.t.go{background:#1b9bb5}.t.back{background:#33444a}.t.w2{grid-column:span 3}.t.w3{grid-column:span 3}
+.note{background:#12272d;border-radius:12px;padding:8px 10px;font-size:12.5px;line-height:1.8;text-align:right}.note.w3{grid-column:span 3}.lgp div{border-bottom:1px solid #ffffff14;padding:3px 0}.lgp span,.lg span{opacity:.55;font-family:monospace;margin-left:6px}
+.t i{width:22px;height:22px;border-radius:8px;display:block}.i1{background:#ffd166}.i2{background:#7dd3ff}.i3{background:#8be9c8}.i4{background:#c8a5ff}.i5{background:#ff9a8a}.i6{background:#ffd1ea}.i7{background:#b3c7ff}.i8{background:#ff6b6b}.i9{background:#ffc98a}
+#leave{position:absolute;top:-34px;right:12px;background:#0b161bd9;border:1px solid #ffffff2a;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:800;color:#fff}
+.full{background:linear-gradient(180deg,#0f2a33,#0b161b);flex-direction:column;align-items:center;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 22px) 18px 30px;gap:10px}
+.full h1{font-size:30px;font-weight:900}.full .s{opacity:.7;font-size:14px;text-align:center}
+.warnb{background:#3a2a16;border:1px solid #ffd16655;border-radius:14px;padding:9px 12px;font-size:12.5px;line-height:1.7;max-width:420px;color:#ffe6a8}
+#nm{width:100%;max-width:420px;padding:12px;border-radius:12px;border:1px solid #ffffff33;background:#12272d;color:#fff;font:inherit;font-size:15px;text-align:center}
+#cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:420px}
+.card{background:#16303a;border:1px solid #2a5460;border-radius:16px;padding:12px;text-align:right;display:flex;flex-direction:column;gap:3px;color:#fff}.card b{font-size:16px;color:#6fe3ff}.card span{font-size:12.5px;opacity:.85}.card i{font-size:11px;opacity:.6;font-style:normal}
+#brief{background:#050d10e6;align-items:center;justify-content:center;padding:20px;z-index:5}
+#briefT{background:#16303a;border-radius:22px;padding:20px;max-width:420px;line-height:1.9;font-size:14.5px}
+#briefT h2{margin-bottom:6px}
+.big{display:block;width:100%;margin-top:12px;padding:14px;border-radius:14px;background:#1b9bb5;color:#fff;font-weight:900;font-size:16px}.big.sec{background:#33444a}
+.warn{font-size:12px;opacity:.75;margin-top:8px}
+#end{z-index:6}#endbox{max-width:440px;width:100%;line-height:1.8;font-size:14px}
+.gr{width:92px;height:92px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;background:#1b9bb5}.gA{background:#26b87a}.gB{background:#1b9bb5}.gC{background:#d9972e}.gD{background:#d9534f}
+#endbox h2,#endbox p{text-align:center}#endbox h3{margin:14px 0 4px;color:#6fe3ff;font-size:15px}
+.sc3{display:flex;gap:8px;margin:10px 0}.sc3 div{flex:1;background:#16303a;border-radius:14px;padding:8px;text-align:center;font-size:12px}.sc3 b{display:block;font-size:20px;color:#6fe3ff}
+.lg div{border-right:3px solid;padding:3px 8px;margin:3px 0;font-size:12.5px;background:#0e2026;border-radius:6px}#endbox ul{margin-right:20px}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="hud" class="ov">
+ <div style="display:flex;flex-direction:column;width:100%">
+ <div class="top"><span class="pill b" id="clock">00:00</span><span class="pill r" id="docst" style="display:none"></span><span class="pill b" id="o2st" style="display:none"></span><span class="sp"></span><button class="sm" id="pz" onclick="__g.pause()">وقف</button><button class="sm" id="mu" onclick="__g.mute()">كتم</button></div>
+ <div id="hint">...</div></div>
+ <div style="position:relative;flex:1;width:100%"><div id="joy"><div id="knob"></div></div><button id="meet" onclick="__g.meet()">قابل<br>المريض</button></div>
+</div>
+<div id="panel"><button id="leave" onclick="__g.leave()">ارجع للعنبر</button><div id="pt"></div><div id="chips"></div><div id="say" class="bub"></div><div id="tabs"></div><div id="tools"></div></div>
+<div id="menu" class="ov full on">
+ <h1>مستشفى زيزو</h1><div class="s">محاكاة تمريض ثلاثية الأبعاد: انت ممرض امتياز في وردية حقيقية</div>
+ <input id="nm" placeholder="اسمك (اختياري)" maxlength="24">
+ <div class="warnb">للتدريب والمذاكرة فقط. الحالات تعليمية وما فيهاش بيانات مرضى حقيقية، وما تغنيش عن تدريب المستشفى وتعليمات دكتورك.</div>
+ <div id="cards"></div>
+</div>
+<div id="brief" class="ov"><div id="briefT"></div></div>
+<div id="end" class="ov full"><div id="endbox"></div></div>
+<script src="app.js"></script>
+</body></html>
