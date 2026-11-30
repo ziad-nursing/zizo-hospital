@@ -60,6 +60,7 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
 #leave{position:fixed;top:auto;bottom:calc(env(safe-area-inset-bottom) + 10px);right:12px;pointer-events:auto;z-index:8;background:#c0392b}
 #tools{display:none;position:fixed;left:0;right:0;bottom:0;max-height:48%;background:#0b161bf5;border-radius:22px 22px 0 0;padding:12px 12px calc(env(safe-area-inset-bottom) + 58px);pointer-events:auto;z-index:7;box-shadow:0 -10px 30px #0008}
 #tools.sheet{display:grid;overflow-y:auto}
+#lbls{position:fixed;inset:0;pointer-events:none;z-index:4}#lbls span{position:absolute;display:none;transform:translate(-50%,-100%);white-space:nowrap;font:700 11px sans-serif;background:#0b161bd9;color:#fff;border-radius:9px;padding:2px 7px}#lbls span.f{background:#1b9bb5;font-size:13px;padding:4px 10px;z-index:2}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="hud" class="ov">
@@ -68,7 +69,7 @@ button{font-family:inherit;cursor:pointer;border:0;color:inherit}
  <div id="hint">...</div></div>
  <div style="position:relative;flex:1;width:100%"><div id="joy"><div id="knob"></div></div><button id="meet" onclick="__g.meet()">قابل<br>المريض</button></div>
 </div>
-<div id="panel"><button id="leave" onclick="__g.leave()">ارجع للعنبر</button><div id="pt"></div><div id="chips"></div><div id="say" class="bub"></div><div id="tools"></div></div>
+<div id="lbls"></div><div id="panel"><button id="leave" onclick="__g.leave()">ارجع للعنبر</button><div id="pt"></div><div id="chips"></div><div id="say" class="bub"></div><div id="tools"></div></div>
 <div id="menu" class="ov full on">
  <h1>مستشفى زيزو</h1><div class="s">محاكاة تمريض ثلاثية الأبعاد: انت ممرض امتياز في وردية حقيقية</div>
  <input id="nm" placeholder="اسمك (اختياري)" maxlength="24">
